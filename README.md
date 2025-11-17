@@ -1,6 +1,6 @@
 # money.bee
 
-A beautiful iOS spending tracker app with automatic bank transaction tracking and manual entry options.
+A beautiful cross-platform spending tracker app with automatic bank transaction tracking and manual entry options.
 
 ## Features
 
@@ -18,42 +18,67 @@ A beautiful iOS spending tracker app with automatic bank transaction tracking an
 
 ## Tech Stack
 
-- **SwiftUI** - Modern iOS UI framework
+- **React Native** - Cross-platform mobile framework
+- **Expo** - Development platform and tooling
 - **Plaid API** - Bank account linking and transaction sync
 - **Supabase** - Backend database and authentication
-- **Custom Fonts** - Cochin for numbers, Concert One for headers
+- **EAS** - Expo Application Services for builds and deployment
 
 ## Getting Started
 
-See [SETUP.md](SETUP.md) for detailed setup instructions.
+### Prerequisites
 
-### Quick Start
+- Node.js 18+
+- npm or yarn
+- Expo Go app (for testing on device)
+- EAS CLI (installed globally)
 
-1. Open Xcode and create a new iOS App project named "MoneyBee"
-2. Replace the generated files with the files from this repository
-3. Download and add the Concert One font
-4. Build and run on iOS Simulator
+### Installation
 
-### Requirements
+```bash
+# Install dependencies
+npm install
 
-- Xcode 15.0+
-- iOS 16.0+
-- Swift 5.9+
-- Plaid account (for automatic tracking)
-- Supabase account (for backend)
+# Start the development server
+npm start
+
+# Run on iOS simulator
+npm run ios
+
+# Run on Android emulator
+npm run android
+
+# Run in web browser
+npm run web
+```
+
+### EAS Build
+
+This project is configured with EAS (Expo Application Services):
+
+```bash
+# Build for iOS
+eas build --platform ios
+
+# Build for Android
+eas build --platform android
+
+# Build for both platforms
+eas build --platform all
+```
 
 ## Project Structure
 
 ```
-MoneyBee/
-├── App/                    # App entry point
-├── Views/                  # Main screens
-├── Components/             # Reusable UI components
-├── Models/                 # Data models
-├── ViewModels/             # Business logic
-├── Services/               # API integrations
-├── Utils/                  # Theme and helpers
-└── Resources/              # Fonts and assets
+money.bee/
+├── app/                    # App screens (Expo Router)
+├── components/             # Reusable UI components
+├── constants/              # App constants and configuration
+├── hooks/                  # Custom React hooks
+├── assets/                 # Images, fonts, and other assets
+├── scripts/                # Utility scripts
+├── app.json                # Expo configuration
+└── eas.json                # EAS Build configuration
 ```
 
 ## Design System
@@ -65,18 +90,17 @@ MoneyBee/
 - Light Text: `#8B8B8B`
 
 ### Fonts
-- **Cochin** - Numbers and amounts
-- **Concert One** - Headers
-- **SF Pro Rounded** - Body text
+- **System fonts** - Default React Native fonts
+- **Custom fonts** - Can be added via expo-font
 
 ## Roadmap
 
 ### Phase 1: Setup (Current)
-- [x] Project structure
-- [x] Core UI components
-- [x] Data models
-- [x] Mock data
-- [ ] Xcode project file
+- [x] Expo project initialization
+- [x] EAS configuration
+- [ ] Core UI components
+- [ ] Data models
+- [ ] Mock data
 
 ### Phase 2: Backend Integration
 - [ ] Supabase authentication
@@ -111,4 +135,4 @@ MIT License - See LICENSE file for details
 
 ---
 
-Made with SwiftUI
+Built with React Native and Expo
